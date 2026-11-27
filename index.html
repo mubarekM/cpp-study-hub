@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C++ Study Hub: Units 1 to 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Literata:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--ink:#16202e;--mute:#566377;--acc:#0b7a75;--acc2:#f0a53a;--ok:#1a7f4b;--bad:#c0392b;--code:#101a2b;--codeink:#e6edf7;--line:#d9e0e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e141d;--card:#161f2c;--ink:#e8eef6;--mute:#9aa8ba;--acc:#3cc3bb;--acc2:#f5b95a;--ok:#4cc88a;--bad:#ff7b6b;--code:#0a0f17;--line:#26334a}}
+:root[data-theme="dark"]{--bg:#0e141d;--card:#161f2c;--ink:#e8eef6;--mute:#9aa8ba;--acc:#3cc3bb;--acc2:#f5b95a;--ok:#4cc88a;--bad:#ff7b6b;--code:#0a0f17;--line:#26334a}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Literata,Georgia,serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px 16px;font:600 14px 'Bricolage Grotesque',system-ui,sans-serif}
+nav a{color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--acc);color:var(--bg);outline:none}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,7vw,3.8rem);font-weight:800}
+h2{font-size:clamp(1.6rem,4.5vw,2.2rem);font-weight:800;color:var(--acc)}
+h3{font-size:1.15rem}
+.hero{padding:48px 0 24px}.lead{font-size:1.15rem;color:var(--mute);max-width:60ch}
+pre,code{font-family:'JetBrains Mono',ui-monospace,monospace}
+pre{background:var(--code);color:var(--codeink);padding:16px 18px;border-radius:10px;overflow-x:auto;font-size:14px;line-height:1.6;margin:14px 0}
+code{background:rgba(127,127,127,.16);padding:1px 6px;border-radius:5px;font-size:.88em}
+pre code{background:none;padding:0}
+.c{color:#7e90a8}.s{color:#f5b95a}.k{color:#59d3c9}
+.ann{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:0;padding:0;list-style:none;font-size:.9rem}
+.ann li{border-left:4px solid var(--acc2);padding:2px 10px;background:var(--card)}
+section.t{padding:34px 0;border-top:1px solid var(--line)}
+.keep{background:var(--card);border:2px solid var(--acc2);border-radius:12px;padding:12px 18px;margin:18px 0}
+.keep h3{margin-bottom:.2em}.keep ul{margin:.3em 0;padding-left:1.2em}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.95rem;display:block;overflow-x:auto}
+td,th{border:1px solid var(--line);padding:6px 12px;text-align:left}th{background:var(--card)}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:14px 0}
+.q p{margin:0 0 8px;font-weight:600}.q pre{margin:8px 0}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:.95rem;background:none;color:inherit;border:1px solid var(--line);border-radius:8px;padding:8px 12px;margin:6px 0;cursor:pointer}
+.opt:hover:not(:disabled),.opt:focus-visible{border-color:var(--acc);outline:2px solid var(--acc)}
+.opt.ok{border-color:var(--ok);background:rgba(76,200,138,.18)}.opt.no{border-color:var(--bad);background:rgba(255,123,107,.16)}
+.why{font-size:.92rem;color:var(--mute);margin-top:6px}
+.bar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);z-index:5;background:var(--bg);padding:8px 0;font:600 15px 'Bricolage Grotesque',system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center}
+button.reset{font:inherit;background:var(--acc);color:var(--bg);border:0;border-radius:8px;padding:6px 14px;cursor:pointer}
+footer{padding:30px 0 50px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;height:56px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 14px;font:800 18px 'Bricolage Grotesque',system-ui,sans-serif}
+.brand{flex:1;color:var(--acc);text-decoration:none}
+.ib{width:42px;height:42px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;font-size:19px;cursor:pointer}
+.ib:hover,.ib:focus-visible{border-color:var(--acc);outline:2px solid var(--acc)}
+#mb{display:none}
+#rp{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);left:0;height:3px;width:0;background:var(--acc2);z-index:21}
+.layout{display:grid;grid-template-columns:280px minmax(0,1fr)}
+.main{min-width:0}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 56px);align-self:start;height:calc(100vh - 56px - env(safe-area-inset-top,0px));height:calc(100dvh - 56px - env(safe-area-inset-top,0px));overflow-y:auto;padding:14px;border-right:1px solid var(--line);background:var(--card)}
+.side a{display:block;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font:600 15px 'Bricolage Grotesque',system-ui,sans-serif;cursor:pointer}
+.side a:hover,.side a:focus-visible{background:var(--bg);outline:none}
+.side a.on{background:var(--acc);color:var(--bg)}
+.sub a{font-weight:400;font-size:14px;padding:6px 12px 6px 26px}
+.scrim{display:none}
+@media(max-width:900px){#mb{display:block}.layout{display:block}.side{position:fixed;top:calc(env(safe-area-inset-top,0px) + 56px);bottom:0;left:0;height:auto;width:84%;max-width:320px;z-index:19;transform:translateX(-105%);transition:transform .2s}.side.open{transform:none}.scrim.on{display:block;position:fixed;inset:0;z-index:18;background:rgba(0,0,0,.45)}body{font-size:16px}}
+.view{padding-bottom:40px}.view[hidden]{display:none}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:20px 0}
+.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none}
+.card:hover,.card:focus-visible{border-color:var(--acc);outline:2px solid var(--acc)}
+.card small{color:var(--mute);line-height:1.4;display:block}
+.pb{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin:12px 0}.pb i{display:block;height:100%;background:var(--acc)}
+pre{position:relative}
+.cp{position:absolute;top:6px;right:6px;font:12px system-ui,sans-serif;background:rgba(255,255,255,.14);color:#dff;border:0;border-radius:6px;padding:5px 9px;cursor:pointer}
+.done{display:block;margin:18px 0 0;min-height:42px;font:600 14px 'Bricolage Grotesque',system-ui,sans-serif;border:1px solid var(--acc);color:var(--acc);background:none;border-radius:8px;padding:8px 14px;cursor:pointer}
+.done.is{background:var(--acc);color:var(--bg)}
+.flash{animation:fl 1.6s}@keyframes fl{from{background:rgba(240,165,58,.35)}}
+.setup{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;align-items:end}
+.setup label{display:grid;gap:4px;font:600 14px 'Bricolage Grotesque',system-ui,sans-serif}
+select,#sq{font:inherit;font-size:15px;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-width:0}
+.bar{top:calc(env(safe-area-inset-top,0px) + 59px);gap:8px;flex-wrap:wrap;z-index:6}
+.opt{min-height:44px}.opt.sel{border-color:var(--acc2);background:rgba(240,165,58,.18)}
+.tag{display:block;color:var(--mute);font-weight:400;font-size:.8rem}
+dialog{width:min(560px,92vw);max-height:80vh;overflow-y:auto;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.5)}#sq{width:100%}
+#sr a{display:block;padding:10px;border-radius:8px;color:var(--ink);text-decoration:none}#sr a:hover,#sr a:focus-visible{background:var(--bg)}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--acc);color:var(--bg);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}.fab.show{opacity:1;pointer-events:auto}
+.view h2{margin-top:1.2em}
+@media print{.top,.side,.fab,#rp,.cp,.done,.scrim{display:none!important}.layout{display:block}}
+</style>
+</head>
+<body>
+<div id="rp"></div>
+<div class="top"><button class="ib" id="mb" aria-label="Open menu">☰</button><a class="brand" href="#home">C++ Study Hub</a><button class="ib" id="sb" aria-label="Search">⌕</button><button class="ib" id="tb" aria-label="Switch light or dark">◐</button></div>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+<aside class="side" id="side">
+<a href="#home" data-v="home">Home</a>
+<a href="#unit1" data-v="unit1">Unit 1: Basics of C++</a><div class="sub" id="sub1" hidden></div>
+<a href="#unit2" data-v="unit2">Unit 2: Control Structures</a><div class="sub" id="sub2" hidden></div>
+<a href="#unit3" data-v="unit3">Unit 3: Compound Data Types</a><div class="sub" id="sub3" hidden></div>
+<a href="#practice" data-v="practice">Practice and exam mode</a>
+<a href="#revision" data-v="revision">Quick revision</a>
+</aside>
+<main class="main">
+<div class="view wrap" id="v-home">
+<header class="hero"><h1>C++ Study Hub</h1>
+<p class="lead">Everything for your C++ exam in one place: Units 1 to 3 explained from zero, <span id="qn"></span> practice questions, a timed exam mode and progress tracking that stays on this device.</p></header>
+<div class="cards" id="cards"></div>
+<p id="best" class="lead"></p>
+<div class="keep"><h3>How to study each unit</h3><ul><li>Read one topic at a time, slowly. Type the examples yourself.</li><li>Read the "Keep in mind" box, then try "Test yourself".</li><li>Press "Mark topic as done" so your progress bar moves.</li><li>Finish the unit with its practice questions, then take an exam-mode test.</li></ul></div>
+<h2>A 7-day plan</h2>
+<ol><li>Unit 1: read all topics, solve the slide exercises.</li><li>Unit 1: practice questions, then Unit 2 topics 1 to 3 (conditions, loops).</li><li>Unit 2: jump statements and switch; practise tracing loops on paper.</li><li>Unit 2: functions and value vs reference, then its practice questions.</li><li>Unit 3: arrays and strings, solve the exercises.</li><li>Unit 3: pointers and structures, then its practice questions.</li><li>Mixed exam-mode test on all units, retry the wrong ones, read Quick revision.</li></ol>
+</div>
+<div class="view wrap" id="v-unit1" hidden><header class="hero">
+<h1>Unit 1: Basics of C++</h1>
+<p class="lead">Start here if you have never programmed. Every idea is explained from zero, using only your Chapter One slides, with examples, exam tips and a practice quiz.</p>
+<pre><code>#include &lt;iostream&gt;      
+using namespace std;
+int main() {
+    cout &lt;&lt; "Hello!";
+    return 0;
+}</code></pre>
+<ul class="ann"><li><code>#include</code> brings in tools (link section)</li><li><code>main()</code> is where the program starts</li><li><code>cout</code> prints to the screen</li><li><code>return 0;</code> says "finished OK"</li></ul>
+</header><section class="t" id="intro" data-u="1">
+<h2>1. Introduction</h2>
+<h3>What is a program?</h3>
+<p>A computer cannot think. It only follows instructions. A <b>program</b> (also called <b>software</b>) is a list of instructions that tells the computer what to do. Nothing happens until the CPU executes those instructions.</p>
+<p><b>Programming</b> (or coding) means writing, testing, debugging (finding and fixing errors) and maintaining the <b>source code</b> of programs. People who do this are <b>programmers</b>.</p>
+<h3>Programming languages</h3>
+<p>Source code is written in a <b>programming language</b>, an artificial language used to control a computer. C++ is one of them. Every language has two sets of rules:</p>
+<ul><li><b>Syntax</b>: which combinations of symbols make a correctly written program (like grammar). Example: forgetting <code>;</code> is a syntax error.</li><li><b>Semantics</b>: what the symbols mean (like meaning of a sentence). <code>a + b</code> means add.</li></ul>
+<h3>Program development life cycle</h3>
+<p>The slides list these stages in order: <b>Feasibility study → Requirement analysis → Designing the solution → Testing → Implementation → Integration and system testing → Maintenance</b>.</p>
+<h3>Algorithm</h3>
+<p>An <b>algorithm</b> is a step-by-step sequence of instructions that <b>must terminate</b> (end) and describes how data is processed to give the wanted output. It can be shown with <b>flowcharts</b>, <b>structure charts</b> or <b>pseudocode</b>.</p>
+<p><i>Example (add two numbers):</i> 1) Start. 2) Read A and B. 3) Sum = A + B. 4) Print Sum. 5) Stop.</p>
+<div class="keep"><h3>Keep in mind</h3><ul><li>Program = software = instructions for the computer.</li><li>Syntax = form; semantics = meaning.</li><li>An algorithm always ends and has clear steps.</li><li>Three algorithm tools: flowchart, structure chart, pseudocode.</li></ul></div>
+<details><summary>Test yourself</summary><p>1) Name the two kinds of rules of a language. 2) Why must an algorithm terminate? 3) Write an algorithm to find the bigger of two numbers.</p><p class="why">Answers: 1) syntax and semantics. 2) otherwise it never gives an output. 3) Read A, B; if A &gt; B print A, else print B; stop.</p></details>
+</section>
+<section class="t" id="structure" data-u="1">
+<h2>2. Structure of a program</h2>
+<p>A C++ file is arranged in sections, in this order:</p>
+<table><tr><th>Section</th><th>Job</th><th>Example</th></tr>
+<tr><td>Documentation</td><td>Comments that explain the program</td><td><code>// text</code> or <code>/* text */</code></td></tr>
+<tr><td>Link</td><td>Brings in libraries</td><td><code>#include &lt;iostream&gt;</code>, <code>using namespace std;</code></td></tr>
+<tr><td>Definition</td><td>Names and shortcuts</td><td><code>#define pi 3.14</code>, <code>typedef int INTEGER;</code></td></tr>
+<tr><td>Global declaration</td><td>Variables usable everywhere</td><td><code>int fact = 1;</code></td></tr>
+<tr><td>Function definition</td><td>Your own reusable blocks</td><td><code>int factorial(int num){...}</code></td></tr>
+<tr><td>Main function</td><td>Where execution starts</td><td><code>int main(){ ... return 0; }</code></td></tr></table>
+<h3>The factorial program from the slides, in a working order</h3>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+#define msg "FACTORIAL\n"
+typedef int INTEGER;
+int fact = 1, storeFactorial = 0;
+
+int factorial(int num) {
+    for (INTEGER i = 1; i &lt;= num; i++) { fact *= i; }
+    return fact;
+}
+int main() {
+    int Num = 5;
+    storeFactorial = factorial(Num);
+    cout &lt;&lt; msg;
+    cout &lt;&lt; Num &lt;&lt; "! = " &lt;&lt; storeFactorial &lt;&lt; endl;
+    return 0;
+}</code></pre>
+<p><b>Output:</b> <code>FACTORIAL</code> then <code>5! = 120</code> (1×2×3×4×5). <code>fact *= i</code> means <code>fact = fact * i</code>. <code>typedef</code> gives <code>int</code> a second name, <code>INTEGER</code>.</p>
+<div class="keep"><h3>Keep in mind</h3><ul><li>Execution always starts at <code>main()</code>, even if other functions are written above it.</li><li>The slide shows the sections out of order, but the compiler needs names declared <b>before</b> they are used (so <code>#include</code> and <code>#define</code> come first).</li><li><code>//</code> comments one line; <code>/* ... */</code> comments many lines. The computer ignores comments.</li><li>Statements end with <code>;</code>. <code>#include</code> and <code>#define</code> do not.</li></ul></div>
+</section>
+<section class="t" id="variables" data-u="1">
+<h2>3. Variables and constants</h2>
+<p>A <b>variable</b> is a name given to a memory location. It is the basic unit of storage, and its value can change while the program runs. Every variable must be <b>declared before use</b> and has a <b>data type</b>, a <b>name</b> and a <b>value</b>.</p>
+<pre><code>int age;              // declaration
+int age = 20;         // definition = declaration + initialization
+int a = 1, b = 2;     // multiple variables
+float price = 4.5;</code></pre>
+<h3>Rules for names</h3>
+<ul><li>Start with a letter or underscore, never a number.</li><li>Can contain letters, numbers and underscores only (no spaces or <code>-</code>).</li><li>Cannot be a keyword. Keywords (reserved words such as <code>float</code>, <code>if</code>, <code>do</code>) are all lowercase.</li></ul>
+<p>Valid: <code>age</code>, <code>_total</code>, <code>mark2</code>. Invalid: <code>2mark</code>, <code>my-name</code>, <code>int</code>.</p>
+<h3>Constants</h3>
+<p>A <b>constant</b> is a read-only variable: it cannot change after it is set. Two ways:</p>
+<pre><code>const float gravity = 9.8;   // keyword const
+#define pi 3.14              // preprocessor, no = and no ;</code></pre>
+<div class="keep"><h3>Keep in mind</h3><ul><li>The slide writes <code>Const</code> with a capital C by mistake. Use lowercase <code>const</code>.</li><li>C++ is case sensitive: <code>Age</code> and <code>age</code> are different names.</li><li>Changing a constant gives a compile error.</li></ul></div>
+<details><summary>Test yourself</summary><p>Which names are invalid: <code>_x</code>, <code>9lives</code>, <code>total_1</code>, <code>float</code>, <code>full name</code>?</p><p class="why">Invalid: <code>9lives</code> (starts with number), <code>float</code> (keyword), <code>full name</code> (space).</p></details>
+</section>
+<section class="t" id="operators" data-u="1">
+<h2>4. Operators</h2>
+<p>An <b>operator</b> is a symbol that works on values (<b>operands</b>). In <code>c = a + b</code>, <code>+</code> is the operator; <code>a</code> and <code>b</code> are operands.</p>
+<table><tr><th>Type</th><th>Operators</th><th>Example</th></tr>
+<tr><td>Arithmetic</td><td><code>+ - * / % ++ --</code></td><td><code>7 % 3</code> is 1</td></tr>
+<tr><td>Assignment</td><td><code>= += -= *= /=</code></td><td><code>x += 2</code> is <code>x = x + 2</code></td></tr>
+<tr><td>Relational (compare)</td><td><code>&lt; &gt; == &gt;= &lt;=</code></td><td><code>5 == 5</code> is true</td></tr>
+<tr><td>Logical (combine conditions)</td><td><code>&amp;&amp; || !</code></td><td><code>(a&gt;1 &amp;&amp; a&lt;9)</code></td></tr></table>
+<h3>Increment and decrement</h3>
+<p><b>Prefix</b> <code>++a</code>: add 1 first, then use the value. <b>Postfix</b> <code>a++</code>: use the value first, then add 1.</p>
+<pre><code>int a = 5, y;
+y = ++a + 10;   // a becomes 6, y = 16
+a = 5;
+y = a++ + 10;   // y = 15, then a becomes 6</code></pre>
+<h3>Precedence</h3>
+<p>Some operators go first: <code>*</code> <code>/</code> <code>%</code> before <code>+</code> <code>-</code>. So <code>a = b + c * d</code> multiplies <code>c * d</code> first. Use brackets to force order: <code>(b + c) * d</code>.</p>
+<div class="keep"><h3>Keep in mind</h3><ul><li><code>=</code> assigns; <code>==</code> compares. Mixing them is the most common mistake.</li><li><code>/</code> on two integers drops the decimal: <code>7 / 2</code> is 3. <code>%</code> gives the remainder.</li><li><code>&amp;&amp;</code> is true only if both sides are true; <code>||</code> if at least one is true; <code>!</code> flips true/false.</li><li>Exam trick: in output questions, write each variable's value after every line.</li></ul></div>
+</section>
+<section class="t" id="io" data-u="1">
+<h2>5. Basic input and output</h2>
+<p>C++ moves data as <b>streams</b> (sequences of bytes). <b>Input stream</b>: keyboard → memory. <b>Output stream</b>: memory → screen.</p>
+<table><tr><th>Header</th><th>Gives you</th></tr>
+<tr><td><code>iostream</code></td><td><code>cin</code>, <code>cout</code>, <code>cerr</code></td></tr>
+<tr><td><code>iomanip</code></td><td>Formatting tools such as <code>setw</code>, <code>setprecision</code></td></tr>
+<tr><td><code>fstream</code></td><td>Reading from and writing to files</td></tr></table>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int age;
+    cout &lt;&lt; "Enter your age: ";   // << insertion operator
+    cin &gt;&gt; age;                    // >> extraction operator
+    cout &lt;&lt; "Your age is: " &lt;&lt; age;
+    return 0;
+}</code></pre>
+<p>Memory trick: the arrows point the way the data flows. <code>cout &lt;&lt;</code> pushes data out to the screen; <code>cin &gt;&gt;</code> pulls data in to the variable. <code>endl</code> starts a new line.</p>
+<div class="keep"><h3>Keep in mind</h3><ul><li>Use straight quotes <code>"</code> in code. The slide shows curly quotes, which do not compile.</li><li>Declare the variable before <code>cin &gt;&gt;</code>.</li><li>Chain outputs: <code>cout &lt;&lt; a &lt;&lt; " " &lt;&lt; b;</code></li></ul></div>
+</section>
+<section class="t" id="solved1" data-u="1">
+<h2>Solved exercises from your slides</h2>
+<details><summary>Exercise 1: prefix and postfix with a = 5</summary>
+<table><tr><th>Statement</th><th>y</th><th>a after</th></tr><tr><td><code>y = ++a + 10;</code></td><td>16</td><td>6</td></tr><tr><td><code>y = a++ + 10;</code></td><td>16</td><td>7</td></tr><tr><td><code>y = --a + 10;</code></td><td>16</td><td>6</td></tr><tr><td><code>y = a-- + 10;</code></td><td>16</td><td>5</td></tr></table>
+<p class="why">These run one after another, so <code>a</code> keeps its changed value. Method: update <code>a</code> first for prefix, use <code>a</code> first for postfix.</p></details>
+<details><summary>Exercise 2: sum of two numbers</summary>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a, b;
+    cout &lt;&lt; "Enter two numbers: ";
+    cin &gt;&gt; a &gt;&gt; b;
+    cout &lt;&lt; "Sum = " &lt;&lt; a + b;
+    return 0;
+}</code></pre></details>
+<details><summary>Exercise 3: compare two numbers</summary>
+<pre><code>int a, b;
+cin &gt;&gt; a &gt;&gt; b;
+if (a &gt; b) cout &lt;&lt; a &lt;&lt; " is bigger";
+else if (a &lt; b) cout &lt;&lt; b &lt;&lt; " is bigger";
+else cout &lt;&lt; "They are equal";</code></pre><p class="why"><code>if</code> is covered in Chapter 2; here it only shows the idea.</p></details>
+<details><summary>Exercise 4: the two mark programs</summary>
+<p>Starting at <code>mark = 76</code> with <code>mark++</code>, <code>++mark</code>, <code>mark = mark + 1</code>, the output is <b>76, 77, 78, 79</b>. With the decrement version (<code>mark--</code>, <code>--mark</code>, <code>mark = mark - 1</code>) it is <b>76, 75, 74, 73</b>, each on its own line because of <code>endl</code>.</p></details>
+</section>
+</div>
+<div class="view wrap" id="v-unit2" hidden><header class="hero">
+<h1>Unit 2: Control Structures</h1>
+<p class="lead">How a program makes decisions, repeats work and splits into functions. Built only from your Chapter Two slides, explained from zero.</p>
+<pre><code>if (mark &gt;= 50) cout &lt;&lt; "Pass";     // decide
+for (int i = 1; i &lt;= 3; i++) cout &lt;&lt; i;  // repeat</code></pre>
+<ul class="ann"><li><code>if / else / switch</code> choose a path</li><li><code>for / while / do</code> repeat</li><li><code>break / continue / goto</code> jump</li><li>functions split a big job into parts</li></ul>
+</header><section class="t" id="flow" data-u="2">
+<h2>1. Flow control</h2>
+<p>The order in which statements run is the <b>flow</b> of a program. Choosing which statements run is <b>flow control</b>. There are three kinds:</p>
+<ul><li><b>Sequential</b>: one statement after the next (the default).</li><li><b>Branching</b>: the program splits into different paths (<code>if</code>, <code>switch</code>).</li><li><b>Repetition (looping)</b>: a block runs again and again until a condition fails.</li></ul>
+<div class="keep"><h3>Keep in mind</h3><ul><li>Flow control gives the programmer the power to decide what runs and what does not, so it changes the outcome of the program.</li></ul></div>
+</section>
+<section class="t" id="cond" data-u="2">
+<h2>2. Conditional structure</h2>
+<h3>if</h3>
+<p>Runs a statement only when a condition is true. Syntax: <code>if (expression) statement;</code></p>
+<pre><code>if (grade &gt;= 60) cout &lt;&lt; "Passed";</code></pre>
+<h3>if / else</h3>
+<p>One action when the condition is true, a different action when it is false.</p>
+<pre><code>if (grade &gt;= 60) cout &lt;&lt; "Passed";
+else cout &lt;&lt; "Failed";</code></pre>
+<h3>Conditional (ternary) operator <code>? :</code></h3>
+<p>The only C++ operator with <b>three operands</b>: <code>condition ? valueIfTrue : valueIfFalse</code>.</p>
+<pre><code>cout &lt;&lt; (grade &gt;= 60 ? "Passed" : "Failed");</code></pre>
+<h3>Nested if/else and else if</h3>
+<p>An <code>if</code> inside another <code>if</code> is <b>nesting</b>. Rule: <b>match each else with the last unmatched if</b>. When you test a list of parallel choices, <code>else if</code> is cleaner:</p>
+<pre><code>if (ch &gt;= '0' &amp;&amp; ch &lt;= '9')      kind = digit;
+else if (ch &gt;= 'A' &amp;&amp; ch &lt;= 'Z') kind = capitalLetter;
+else if (ch &gt;= 'a' &amp;&amp; ch &lt;= 'z') kind = smallLetter;
+else                              kind = special;</code></pre>
+<div class="keep"><h3>Keep in mind</h3><ul><li>The slides print <code>«</code> and <code>&gt; =</code>. Real code uses <code>&lt;&lt;</code> and <code>&gt;=</code> (no space).</li><li>Use <code>==</code> to compare, never <code>=</code> inside a condition (see Exercise 2).</li><li>For more than one statement after <code>if</code> or <code>else</code>, use braces <code>{ }</code>.</li><li>The slide has a typo <code>cha</code>; it should be <code>ch</code>.</li></ul></div>
+<details><summary>Test yourself</summary><p>What does <code>int x=7; if (x&gt;5) if (x&gt;10) cout&lt;&lt;"A"; else cout&lt;&lt;"B";</code> print?</p><p class="why">B. The <code>else</code> belongs to the nearest <code>if (x&gt;10)</code>, which is false.</p></details>
+</section>
+<section class="t" id="loops" data-u="2">
+<h2>3. Iteration (loops)</h2>
+<p>A loop runs a statement or block several times. C++ has three: <code>for</code>, <code>while</code>, <code>do ... while</code>.</p>
+<h3>for loop</h3>
+<pre><code>for (expression1; expression2; expression3) statement;
+//        init       condition     update</code></pre>
+<p>Order of events: 1) run the initialization once. 2) If the condition is false, stop. 3) Run the body. 4) Run the update. 5) Go back to step 2.</p>
+<pre><code>for (int i = 1; i &lt;= 3; i++) cout &lt;&lt; i;    // prints 123</code></pre>
+<ul><li>Any of the three parts may be empty. <code>for(;;)</code> is an <b>infinite loop</b>.</li><li>Several variables: use the comma operator, <code>for (i = 0, j = 0; i + j &lt; n; ++i, ++j)</code>.</li><li>The first part may define a variable: <code>for (int i = 1; ...)</code>.</li></ul>
+<h3>Nested loops (slide example)</h3>
+<pre><code>for (int i = 1; i &lt;= 3; ++i)
+  for (int j = 1; j &lt;= 3; ++j)
+    cout &lt;&lt; '(' &lt;&lt; i &lt;&lt; ',' &lt;&lt; j &lt;&lt; ")\n";</code></pre>
+<p>The inner loop finishes completely for each step of the outer loop. Output: <code>(1,1) (1,2) (1,3) (2,1) ... (3,3)</code>, nine lines (3 × 3).</p>
+<h3>while loop</h3>
+<p>Checks the condition <b>first</b>, then runs the body, and repeats while the condition is non-zero (true).</p>
+<pre><code>int i = 1, sum = 0;
+while (i &lt;= n) {
+    sum += i;
+    i++;          // update, or the loop never ends
+}</code></pre>
+<h3>do ... while loop</h3>
+<p>Runs the body <b>first</b>, then checks the condition. So the body runs <b>at least once</b>. Note the <code>;</code> after <code>while(...)</code>.</p>
+<pre><code>do {
+    cin &gt;&gt; n;
+    cout &lt;&lt; n * n &lt;&lt; '\n';
+} while (n != 0);</code></pre>
+<div class="keep"><h3>Keep in mind</h3><ul><li>The slide's while example forgets <code>i++</code>, which would loop forever. Always update the variable in the condition.</li><li><code>for</code> = you know how many times; <code>while</code> = repeat while a condition holds; <code>do</code> = at least once.</li><li>Trace tip: make a table with one row per iteration (i, sum, output).</li></ul></div>
+</section>
+<section class="t" id="jump" data-u="2">
+<h2>4. Jump statements</h2>
+<table><tr><th>Statement</th><th>What it does</th></tr>
+<tr><td><code>continue</code></td><td>Ends the <b>current iteration</b> and jumps to the next one. In <code>while</code>/<code>do</code> it goes to the condition; in <code>for</code> it goes to the update.</td></tr>
+<tr><td><code>break</code></td><td>Jumps <b>out of</b> the loop or <code>switch</code> and ends it.</td></tr>
+<tr><td><code>goto</code></td><td>Lowest-level jump to a <b>label</b> in the same function.</td></tr></table>
+<pre><code>for (int n = 10; n &gt; 0; n--) {
+    if (n == 5) continue;     // skips printing 5
+    cout &lt;&lt; n &lt;&lt; ",";
+}                               // 10,9,8,7,6,4,3,2,1,
+
+for (n = 10; n &gt; 0; n--) {
+    cout &lt;&lt; n &lt;&lt; ",";
+    if (n == 3) { cout &lt;&lt; "count down aborted!!"; break; }
+}                               // 10,9,8,7,6,5,4,3,count down aborted!!
+
+for (n = 10; n &gt; 0; n--) {
+    cout &lt;&lt; n &lt;&lt; ",";
+    if (n == 3) goto out;     // same job as break
+}
+out: cout &lt;&lt; "out of loop";</code></pre>
+<div class="keep"><h3>Keep in mind</h3><ul><li><code>continue</code> and <code>break</code> affect only the loop that immediately encloses them, not outer loops.</li><li>Using <code>continue</code> outside a loop, or <code>break</code> outside a loop or switch, is an error.</li><li>Correct goto form: <code>goto out;</code> with the label written <code>out:</code>. The slide mixes up the colon and semicolon.</li></ul></div>
+</section>
+<section class="t" id="switch" data-u="2">
+<h2>5. Selective structure: switch</h2>
+<p>A multiple-choice statement. It compares one expression with several constant values. Four parts: <b>switch, case, default, break</b>. <code>default</code> and <code>break</code> are optional.</p>
+<pre><code>switch (expression) {
+    case constant1: statements; break;
+    case constant2: statements; break;
+    default:        statements;
+}</code></pre>
+<pre><code>int d = 2;
+switch (d) {
+    case 1: cout &lt;&lt; "A";
+    case 2: cout &lt;&lt; "B";   // starts here
+    case 3: cout &lt;&lt; "C"; break;
+    default: cout &lt;&lt; "D";
+}   // prints BC</code></pre>
+<div class="keep"><h3>Keep in mind</h3><ul><li>Without <code>break</code>, execution <b>falls through</b> to the next case (the example prints BC).</li><li>Case values must be constants (numbers or single characters), and each ends with a colon.</li><li>The keywords are lowercase: <code>switch</code>, <code>case</code>, <code>break</code>, <code>default</code>. The slide capitalises them.</li></ul></div>
+</section>
+<section class="t" id="func" data-u="2">
+<h2>6. Functions</h2>
+<p><b>Modular programming</b> breaks a big program into small parts (modules) that can be written and tested separately. In C++ a module is a <b>function</b>: a subprogram that can act on data and return a value.</p>
+<ul><li>Every program has at least one function, <code>main()</code>, which starts automatically and may call others.</li><li>When a function is called, execution jumps into it, then returns to the line after the call.</li><li><b>Built-in</b> functions come with the compiler. <b>User-defined</b> functions you declare and define yourself.</li></ul>
+<table><tr><th>Term</th><th>Meaning</th></tr><tr><td>Declaration (prototype)</td><td>Tells the compiler the name, return type and parameters</td></tr><tr><td>Definition</td><td>Tells the compiler how the function works (its body)</td></tr></table>
+<p>No function can be called before it has been declared.</p>
+<pre><code>return_type name(datatype arg1, datatype arg2) {
+    body;
+    return value;
+}</code></pre>
+<h3>Actual and formal arguments</h3>
+<p><b>Actual</b> arguments are in the function <b>call</b>. <b>Formal</b> (dummy) arguments are in the function <b>definition</b>. At the call, formal parameters receive the actual values.</p>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+int square(int n);          // prototype (declaration)
+int main() {
+    int x; cin &gt;&gt; x;
+    int v = square(x);        // x is the actual argument
+    cout &lt;&lt; v;
+    return 0;
+}
+int square(int n) {         // n is the formal parameter
+    int r = n * n;
+    return r;
+}</code></pre>
+<div class="keep"><h3>Keep in mind</h3><ul><li>The slide writes <code>void main(void)</code>, <code>Cin</code>, <code>Cout</code>. Use <code>int main()</code>, <code>cin</code>, <code>cout</code> (lowercase).</li><li>A function that returns nothing has the type <code>void</code>.</li></ul></div>
+</section>
+<section class="t" id="ref" data-u="2">
+<h2>7. Passing by value and by reference</h2>
+<p><b>By value:</b> the function receives a <b>copy</b>. Changes inside do <b>not</b> affect the original variable in the caller.</p>
+<p><b>By reference:</b> the function receives the <b>original</b> variable (through a reference <code>&amp;</code> or a pointer), so it can change it.</p>
+<pre><code>void swap(int x, int y) {      // by value
+    int temp = x; x = y; y = temp;
+}
+int main() {
+    int x = 5, y = 10;
+    swap(x, y);
+    cout &lt;&lt; x &lt;&lt; " " &lt;&lt; y;       // still 5 10
+}</code></pre>
+<p>Slide output: Main before swap 5, 10; Swap before 5, 10; Swap after 10, 5; <b>Main after 5, 10</b>. The swap worked only on copies.</p>
+<pre><code>void swap(int &amp;x, int &amp;y) {    // by reference
+    int temp = x; x = y; y = temp;
+}                                // now main prints 10 5</code></pre>
+<div class="keep"><h3>Keep in mind</h3><ul><li>Only the added <code>&amp;</code> changes the behaviour.</li><li>The slide uses <code>iostream.h</code>, which is old; use <code>&lt;iostream&gt;</code>.</li></ul></div>
+</section>
+<section class="t" id="solved2" data-u="2">
+<h2>Solved exercises from your slides</h2>
+<details><summary>Exercise 1: one if statement with only one else, two integers</summary>
+<pre><code>if (a &gt; b) cout &lt;&lt; "a is bigger";
+else cout &lt;&lt; "a is not bigger than b";</code></pre></details>
+<details><summary>Exercise 2: predict the output</summary>
+<pre><code>int a = 1, b = 1, c;
+if (c = (a - b)) cout &lt;&lt; "The value of c is: " &lt;&lt; c;</code></pre>
+<p><b>Nothing is printed.</b> <code>c = (a-b)</code> is an assignment: c becomes 0, and the condition takes the value 0, which means false.</p></details>
+<details><summary>Exercise 3: calculator with switch</summary>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    double a, b; char op;
+    cout &lt;&lt; "Enter number operator number: ";
+    cin &gt;&gt; a &gt;&gt; op &gt;&gt; b;
+    switch (op) {
+        case '+': cout &lt;&lt; a + b; break;
+        case '-': cout &lt;&lt; a - b; break;
+        case '*': cout &lt;&lt; a * b; break;
+        case '/': if (b != 0) cout &lt;&lt; a / b;
+                  else cout &lt;&lt; "Cannot divide by zero";
+                  break;
+        default:  cout &lt;&lt; "Wrong operator";
+    }
+    return 0;
+}</code></pre></details>
+<details><summary>Exercise 4: functions (sum, factorial, calculator)</summary>
+<pre><code>int sum(int a, int b) { return a + b; }
+int factorial(int n) {
+    int f = 1;
+    for (int i = 1; i &lt;= n; i++) f *= i;
+    return f;
+}
+double calc(double a, char op, double b) {
+    switch (op) {
+        case '+': return a + b;
+        case '-': return a - b;
+        case '*': return a * b;
+        case '/': return a / b;
+    }
+    return 0;
+}
+// in main: cout &lt;&lt; sum(2,3) &lt;&lt; factorial(5) &lt;&lt; calc(6,'*',7);</code></pre></details>
+<div class="keep"><h3>How to solve exam questions</h3><ul><li><b>Output questions:</b> write variable values in a table and go line by line. For loops, one row per iteration.</li><li><b>Write-a-program questions:</b> 1) list inputs, 2) list outputs, 3) choose the structure (decision, repeat, choice), 4) write, 5) test with one value.</li><li><b>Loop questions:</b> check start value, stop condition and update.</li></ul></div>
+</section>
+</div>
+<div class="view wrap" id="v-unit3" hidden><header class="hero">
+<h1>Unit 3: Compound Data Types</h1>
+<p class="lead">How to store many values together: arrays, strings, pointers and structures. Built only from your Chapter Three slides, explained from zero.</p>
+<pre><code>int marks[3] = {80, 65, 90};     // many values, one name
+cout &lt;&lt; marks[0];                 // first one: 80</code></pre>
+<ul class="ann"><li>arrays hold values of the <b>same</b> type</li><li>strings are character arrays ending in <code>\0</code></li><li>pointers hold memory addresses</li><li>structs group <b>different</b> types</li></ul>
+</header><section class="t" id="types" data-u="3">
+<h2>1. Data types and compound types</h2>
+<p>Every variable has a <b>data type</b>. It tells the compiler how much memory to reserve and what kind of value is stored. Each type needs a different amount of memory. C++ has three groups:</p>
+<ul><li><b>Primary (built-in, fundamental)</b>: <code>int</code>, <code>float</code>, <code>char</code> ...</li><li><b>Derived</b>: built from other types, such as arrays and pointers.</li><li><b>User-defined</b>: made by the programmer, such as <code>struct</code>.</li></ul>
+<p><b>Compound (composite) data types</b> are built from fundamental types (or from other compound types). This unit covers arrays, character sequences, pointers, dynamic memory and structures.</p>
+</section>
+<section class="t" id="arrays" data-u="3">
+<h2>2. Arrays</h2>
+<p>An <b>array</b> gives one name to a group of elements of the <b>same type</b>, stored in <b>consecutive memory locations</b>. Each element is found by its <b>index</b> (subscript). Indexes start at <b>0</b>.</p>
+<p>Dimensioning the array means declaring its name, type and number of elements: <code>data-type array-name[size];</code></p>
+<p><b>Invalid declarations</b> from the slides: <code>int v[0];</code> (size zero), <code>float v[0.5];</code> (not a whole number), <code>Float v[-90];</code> (negative size, capital F), <code>char v[$];</code> (not a number). The size must be a positive whole number.</p>
+<h3>Initialization</h3>
+<pre><code>int num[5] = {0, 1, 2, 3, 4};
+float v[4] = {0.5, 1, 1.5, -4};
+char sex[2] = {'M', 'F'};
+int x[] = {1, 2, 3, 4};       // size omitted: compiler counts 4</code></pre>
+<p>If you give fewer values than the size, the rest become 0: <code>int a[5] = {1, 2};</code> holds 1, 2, 0, 0, 0.</p>
+<h3>Accessing elements: insert and display</h3>
+<pre><code>int a[5];
+for (int i = 0; i &lt; 5; i++) cin &gt;&gt; a[i];          // insert
+for (int i = 0; i &lt; 5; i++) cout &lt;&lt; a[i] &lt;&lt; " ";    // display</code></pre>
+<h3>Copying arrays</h3>
+<p>You cannot write <code>x = y;</code>. Copy one element at a time:</p>
+<pre><code>const int SIZE = 10;
+int x[SIZE], y[SIZE];
+for (int i = 0; i &lt; SIZE; i++) x[i] = y[i];</code></pre>
+<div class="keep"><h3>Keep in mind</h3><ul><li>An array of size <b>n</b> has indexes <b>0 to n-1</b>. Using <code>a[n]</code> goes outside the array.</li><li>Loops and arrays work together: the loop variable is the index.</li><li>The slide's <code>Float</code> and <code>Char</code> should be lowercase.</li></ul></div>
+<details><summary>Test yourself</summary><p>What does this print? <code>int a[3]={5,6,7}; int s=0; for(int i=0;i&lt;3;i++) s+=a[i]; cout&lt;&lt;s;</code></p><p class="why">18 (5 + 6 + 7).</p></details>
+</section>
+<section class="t" id="multi" data-u="3">
+<h2>3. Multi-dimensional arrays</h2>
+<p>Each dimension has its own subscript. A two-dimensional array (like a table) has two: <code>data-type name[rows][columns];</code> Example: <code>int a[3][4];</code> is 3 rows × 4 columns = 12 elements.</p>
+<pre><code>int x[2][2] = {1, 2, 3, 4};            // filled row by row
+// x[0][0]=1  x[0][1]=2  x[1][0]=3  x[1][1]=4
+
+int v[5][3] = { {1,2,3}, {4,5,6}, {7,8,9}, {10,11,12}, {13,14,15} };   // grouped, clearer</code></pre>
+<h3>Slide example: print a 2D array</h3>
+<pre><code>int SomeArray[5][2] = {{0,0},{1,2},{2,4},{3,6},{4,8}};
+for (int i = 0; i &lt; 5; i++)
+    for (int j = 0; j &lt; 2; j++) {
+        cout &lt;&lt; "SomeArray[" &lt;&lt; i &lt;&lt; "][" &lt;&lt; j &lt;&lt; "]:";
+        cout &lt;&lt; SomeArray[i][j] &lt;&lt; endl;
+    }</code></pre>
+<p>Output: 10 lines, from <code>SomeArray[0][0]:0</code> to <code>SomeArray[4][1]:8</code>. The outer loop picks the row, the inner loop picks the column.</p>
+<h3>Missing values become 0</h3>
+<pre><code>int v[3][4] = {{1,2,3},{5,6,7},{9,10,11}};
+// rows:  1 2 3 0 / 5 6 7 0 / 9 10 11 0</code></pre>
+<div class="keep"><h3>Keep in mind</h3><ul><li>Only the <b>first</b> size may be omitted: <code>int x[][2]</code> is fine. <code>int x[][]</code> is an error. Write <code>int x[2][2] = {{1,2},{3,4}};</code></li><li>The slide's <code>int [5][3] = v{...}</code> is written the wrong way round. Correct: <code>int v[5][3] = {...};</code></li><li>To print row by row, put <code>cout &lt;&lt; endl;</code> after the <b>inner</b> loop, not inside it.</li></ul></div>
+</section>
+<section class="t" id="strings" data-u="3">
+<h2>4. Character sequences (strings)</h2>
+<p>A string is a sequence of characters that ends with the <b>null character <code>'\0'</code></b>, which marks the end. A string of <b>n</b> characters needs an array of at least <b>n + 1</b> elements.</p>
+<pre><code>char s1[] = "example";        // |e|x|a|m|p|l|e|\0|  (8 elements)
+char s2[20] = "another example"; // rest of the 20 elements unused
+char name[5] = {'r','a','v','i','c'};  // just chars, not a string (no \0)</code></pre>
+<h3>Input and output</h3>
+<pre><code>char x[20];
+cin &gt;&gt; x;        // reads up to the first space
+cout &lt;&lt; x;</code></pre>
+<h3>String library functions (add <code>#include &lt;cstring&gt;</code>)</h3>
+<table><tr><th>Function</th><th>What it does</th></tr>
+<tr><td><code>strcpy(to, from)</code></td><td>Copies <code>from</code> into <code>to</code></td></tr>
+<tr><td><code>strcat(s1, s2)</code></td><td>Appends <code>s2</code> to the end of <code>s1</code>; <code>s1</code> must be big enough</td></tr>
+<tr><td><code>strcmp(s1, s2)</code></td><td>0 if equal; positive if s1 &gt; s2; negative if s1 &lt; s2 (alphabetical)</td></tr>
+<tr><td><code>strlen(s)</code></td><td>Number of characters (not counting <code>\0</code>); <code>strlen("example")</code> is 7</td></tr></table>
+<h3>Array of strings</h3>
+<p>A 2D character array: the first size is the <b>number of strings</b>, the second is the <b>maximum length</b> of each (including <code>\0</code>).</p>
+<pre><code>char str_array[30][80];
+cin &gt;&gt; str_array[2];          // third string (left index only)
+cout &lt;&lt; str_array[2][3];      // 4th character of the 3rd string</code></pre>
+<div class="keep"><h3>Keep in mind</h3><ul><li><code>cin &gt;&gt;</code> stops at a space. To read a line with spaces use <code>cin.getline(x, 20);</code>. The slide's <code>gets()</code> is unsafe and removed from modern C++.</li><li>Always count the extra slot for <code>\0</code>.</li><li>You cannot compare strings with <code>==</code> or copy with <code>=</code>; use <code>strcmp</code> and <code>strcpy</code>.</li></ul></div>
+</section>
+<section class="t" id="ptr" data-u="3">
+<h2>5. Pointers and dynamic memory</h2>
+<p>A <b>pointer</b> is a variable that stores a <b>memory address</b>. Extra basics to follow the slides:</p>
+<pre><code>int x = 5;
+int *p = &amp;x;       // p holds the address of x   (&amp; = "address of")
+cout &lt;&lt; *p;        // * = "value at that address": prints 5</code></pre>
+<h3>Stack and heap</h3>
+<ul><li><b>Stack</b>: variables declared inside functions.</li><li><b>Heap (free store)</b>: spare memory the program can request while running. Memory taken from it is <b>dynamic memory</b>, and creating it is <b>memory allocation</b>.</li></ul>
+<p>Dynamic variables have <b>no name</b> and are created at <b>run time</b>. You reach them through a pointer.</p>
+<h3>new and delete</h3>
+<pre><code>int *myIntPtr;
+myIntPtr = new int;         // one dynamic int
+*myIntPtr = 7;
+delete myIntPtr;            // give memory back
+myIntPtr = nullptr;         // point to "nothing"
+
+int *p = new int[4];        // dynamic array of 4 ints
+p[1] = 135;
+delete[] p;                 // free a whole array</code></pre>
+<h3>Dangling pointer</h3>
+<p>After <code>delete</code>, the memory is destroyed but the pointer still holds the old address, so it points at something undefined. This is a <b>dangling pointer</b>. Fix it by setting the pointer to null right after delete.</p>
+<div class="keep"><h3>Keep in mind</h3><ul><li><code>new</code> returns an address; store it in a pointer of the same type.</li><li>Every <code>new</code> needs a matching <code>delete</code>; every <code>new[]</code> needs <code>delete[]</code>.</li><li>The slide says <code>null</code> from <code>stddef.h</code>. In modern C++ write <code>nullptr</code> (or <code>NULL</code>).</li></ul></div>
+</section>
+<section class="t" id="struct" data-u="3">
+<h2>6. Structures</h2>
+<p>A <b>structure</b> (<code>struct</code>) is a collection of related data items that can be of <b>different types</b>, so it is <b>heterogeneous</b>. An array is <b>homogeneous</b> (one type only). Examples: a student record, a bank account, an address book entry. In databases, structs are called <b>records</b>. The items inside are <b>members</b> (fields).</p>
+<pre><code>struct Date {
+    int day;
+    int month;
+    int year;
+};                               // semicolon is required
+
+struct StudentInfo {
+    int  Id;
+    char Dept[20];
+    char Name[20];
+    char gender;
+};</code></pre>
+<h3>Accessing members: the dot operator</h3>
+<pre><code>StudentInfo aastu[100];            // array of structs
+strcpy(aastu[98].Name, "Abebe");
+aastu[98].Id = 12345;
+strcpy(aastu[98].Dept, "SWEG");
+aastu[98].gender = 'M';
+aastu[0] = aastu[98];              // copies every member</code></pre>
+<h3>Nested structure</h3>
+<pre><code>struct GradeRec { float percent; char grade; };
+struct StudentRec {
+    string lastName, firstName;
+    int age;
+    GradeRec courseGrade;          // a struct inside a struct
+};
+// s.courseGrade.percent = 88.5;</code></pre>
+<div class="keep"><h3>Keep in mind</h3><ul><li>Struct = different types; array = same type.</li><li><code>struct</code> only defines a new type; you then declare variables of it, like <code>Date d;</code>.</li><li>Nested access chains the dots: <code>s.courseGrade.grade</code>.</li><li><code>string</code> needs <code>#include &lt;string&gt;</code>.</li></ul></div>
+</section>
+<section class="t" id="solved3" data-u="3">
+<h2>Solved exercises from your slides</h2>
+<details><summary>Exercise 1: insert numbers into a 2D array and display them</summary>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int a[3][3];
+    for (int i = 0; i &lt; 3; i++)
+        for (int j = 0; j &lt; 3; j++) {
+            cout &lt;&lt; "a[" &lt;&lt; i &lt;&lt; "][" &lt;&lt; j &lt;&lt; "]: ";
+            cin &gt;&gt; a[i][j];
+        }
+    for (int i = 0; i &lt; 3; i++) {
+        for (int j = 0; j &lt; 3; j++) cout &lt;&lt; a[i][j] &lt;&lt; " ";
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</code></pre></details>
+<details><summary>Exercise 2: structure to hold student details and print them</summary>
+<pre><code>#include &lt;iostream&gt;
+using namespace std;
+struct Student { int id; char name[20]; float grade; };
+int main() {
+    Student s;
+    cout &lt;&lt; "Id, name, grade: ";
+    cin &gt;&gt; s.id &gt;&gt; s.name &gt;&gt; s.grade;
+    cout &lt;&lt; s.id &lt;&lt; " " &lt;&lt; s.name &lt;&lt; " " &lt;&lt; s.grade &lt;&lt; endl;
+    return 0;
+}</code></pre></details>
+<details><summary>Exercise 3: expand it with functions to read and print</summary>
+<pre><code>struct Student { int id; char name[20]; float grade; };
+void readStudent(Student &amp;s) {          // by reference, so it changes s
+    cin &gt;&gt; s.id &gt;&gt; s.name &gt;&gt; s.grade;
+}
+void printStudent(Student s) {            // by value, only reads
+    cout &lt;&lt; s.id &lt;&lt; " " &lt;&lt; s.name &lt;&lt; " " &lt;&lt; s.grade &lt;&lt; endl;
+}
+int main() {
+    Student list[3];
+    for (int i = 0; i &lt; 3; i++) readStudent(list[i]);
+    for (int i = 0; i &lt; 3; i++) printStudent(list[i]);
+    return 0;
+}</code></pre></details>
+<div class="keep"><h3>How to solve exam questions</h3><ul><li><b>Array questions:</b> draw boxes with indexes 0 to n-1 and fill them step by step.</li><li><b>2D arrays:</b> write a table; the first index is the row, the second is the column.</li><li><b>Strings:</b> write the characters and the <code>\0</code> at the end, then count.</li><li><b>Pointer questions:</b> draw an arrow from the pointer to what it points at; after <code>delete</code>, cross out the box.</li><li><b>Struct programs:</b> define the struct first, then declare variables, then use the dot.</li></ul></div>
+</section>
+</div>
+<div class="view wrap" id="v-practice" hidden>
+<header class="hero"><h1>Practice and exam mode</h1><p class="lead">Practice mode shows the answer and reason straight away. Exam mode is timed at one minute per question and shows your results at the end.</p></header>
+<div id="pq"></div>
+</div>
+<div class="view wrap" id="v-revision" hidden>
+<header class="hero"><h1>Quick revision</h1><p class="lead">Every "Keep in mind" and exam-method box from the three units on one page. Read this the night before.</p></header>
+<div id="rv"></div>
+<div class="keep"><h3>Exam-day tips</h3><ul><li>Read every question twice before writing.</li><li>For output questions, trace with a table of variable values.</li><li>Check semicolons, braces, and <code>==</code> against <code>=</code> before you finish.</li><li>Arrays start at 0; strings need one extra slot for <code>\0</code>.</li><li>If stuck, skip the question and return to it.</li></ul></div>
+</div>
+</main>
+</div>
+<button class="fab" id="up" aria-label="Back to top">↑</button>
+<dialog id="sd"><input id="sq" type="search" placeholder="Search the notes, for example: pointer" aria-label="Search"><div id="sr"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let P=S.get('cppHub',{read:{},ok:{},best:{}}),run=null,own=false;const save=()=>S.set('cppHub',P);
+const BANK={1:[
+["A computer program is…",["A set of instructions telling the computer what to do","A part of the CPU","A kind of keyboard","A screen"],0,"Program = software = instructions."],
+["Who writes source code?",["Programmers","Printers","Compilers only","Users of the program"],0,"People who write programs are called programmers."],
+["The rules that decide if symbols form a correct program are called…",["Syntax","Semantics","Algorithm","Debugging"],0,"Syntax is the form; semantics is the meaning."],
+["Semantics deals with…",["The meaning of combined symbols","Colour of the code","Speed of the CPU","File size"],0,"Semantics = meaning."],
+["An algorithm must…",["Terminate after clear steps","Run forever","Use only C++","Have no output"],0,"It is a finite step-by-step sequence."],
+["Which is NOT a tool to describe an algorithm?",["Compiler","Flowchart","Pseudocode","Structure chart"],0,"A compiler translates code; it does not describe algorithms."],
+["The first stage of the program development life cycle is…",["Feasibility study","Testing","Maintenance","Implementation"],0,"Feasibility → requirements → design → testing → implementation → integration → maintenance."],
+["Finding and fixing errors in a program is…",["Debugging","Compiling","Documenting","Linking"],0,"Debugging or troubleshooting."],
+["Which section holds <code>#include &lt;iostream&gt;</code>?",["Link section","Documentation","Main","Definition"],0,"Link section brings in libraries."],
+["Which starts a one-line comment?",["//","##","&lt;!--","**"],0,"<code>//</code> is single line; <code>/* */</code> is multi-line."],
+["Where does a C++ program start executing?",["main()","The first function written","The last line","#include"],0,"Always at main()."],
+["<code>return 0;</code> at the end of main means…",["The program ended successfully","An error happened","Print zero","Start again"],0,"0 signals normal ending."],
+["<code>#define pi 3.14</code> belongs to which section?",["Definition section","Link section","Documentation","Function section"],0,"Definition section holds #define and typedef."],
+["Output of the factorial program for Num = 5 (last line)?",["5! = 120","5! = 15","5! = 25","5! = 5"],0,"1×2×3×4×5 = 120."],
+["A variable is…",["A name given to a memory location","A fixed number","A keyword","A comment"],0,"Its value can change during execution."],
+["Which is a valid variable name?",["_total","2total","my-name","int"],0,"Cannot start with a number, contain <code>-</code>, or be a keyword."],
+["Declaration + initialization is called…",["Definition","Comment","Keyword","Operator"],0,"<code>int x = 5;</code> is a definition."],
+["Which is a reserved word?",["float","Total","age","mark"],0,"Reserved words are lowercase, e.g. float, if, do."],
+["Which creates a constant correctly?",["const float gravity = 9.8;","Const gravity;","constant float g;","float const;"],0,"Use lowercase <code>const</code> with a value."],
+["After <code>const int n = 5;</code> what does <code>n = 6;</code> do?",["Compile error","Sets n to 6","Prints 6","Nothing, no error"],0,"Constants cannot be modified."],
+["Value of <code>10 % 3</code>?",["1","3","3.33","0"],0,"% gives the remainder."],
+["Value of <code>7 / 2</code> with integers?",["3","3.5","4","2"],0,"Integer division drops the decimal."],
+["Which operator compares two values for equality?",["==","=","=>","!="],0,"<code>=</code> assigns; <code>==</code> compares."],
+["Value of <code>2 + 3 * 4</code>?",["14","20","24","9"],0,"* before +: 2 + 12."],
+["<code>int a = 5; a += 3;</code> a is now…",["8","3","15","5"],0,"a += 3 means a = a + 3."],
+["<code>int a=5,y; y = ++a + 10;</code> y and a?",["y=16, a=6","y=15, a=6","y=16, a=5","y=15, a=5"],0,"Prefix adds first: a=6, y=16."],
+["<code>int a=5,y; y = a++ + 10;</code> y and a?",["y=15, a=6","y=16, a=6","y=15, a=5","y=16, a=5"],0,"Postfix uses 5 first, then a becomes 6."],
+["<code>int x=10; x--; --x; cout &lt;&lt; x;</code> prints…",["8","9","10","7"],0,"10 → 9 → 8."],
+["<code>int m=76; m++; ++m; m=m+1; cout &lt;&lt; m;</code> prints…",["79","77","78","76"],0,"76 → 77 → 78 → 79."],
+["<code>(5 > 3) && (2 > 4)</code> is…",["false","true","5","0 and 1"],0,"&& needs both true; second part is false."],
+["<code>!(5 > 3)</code> is…",["false","true","5","3"],0,"5 > 3 is true, ! flips it."],
+["<code>cout</code> uses which operator?",["&lt;&lt; insertion","&gt;&gt; extraction","== equal","&amp;&amp; and"],0,"cout &lt;&lt; sends data out."],
+["<code>cin</code> uses which operator?",["&gt;&gt; extraction","&lt;&lt; insertion","= assign","|| or"],0,"cin >> reads data into a variable."],
+["Which header provides <code>setw</code> and <code>setprecision</code>?",["iomanip","iostream","fstream","string"],0,"iomanip = input-output manipulators."],
+["Which header is used for file input and output?",["fstream","iostream","iomanip","math"],0,"fstream handles file streams."],
+["What is wrong: <code>int age; cin &lt;&lt; age;</code>?",["Should be cin >> age","Nothing","age needs a ;","int is wrong"],0,"cin uses the extraction operator <code>&gt;&gt;</code>."],
+["<code>cout &lt;&lt; \"A\" &lt;&lt; endl &lt;&lt; \"B\";</code> prints…",["A and B on two lines","AB on one line","endl as text","Error"],0,"endl moves to a new line."]
+],2:[
+[`The order in which statements run is called…`,[`Flow of the program`,`Syntax`,`Compilation`,`Debugging`],0,`Controlling that order is flow control.`],
+[`Which is NOT a kind of flow control?`,[`Compiling`,`Sequential`,`Branching`,`Looping`],0,`Compiling translates code; it is not a flow type.`],
+[`<code>int grade=45; if (grade &gt;= 60) cout &lt;&lt; "Passed";</code> prints…`,[`Nothing`,`Passed`,`Failed`,`45`],0,`The condition is false and there is no else.`],
+[`C++'s only ternary operator is…`,[`? :`,`&amp;&amp;`,`++`,`==`],0,`It takes three operands.`],
+[`<code>cout &lt;&lt; (5 &gt; 3 ? 'A' : 'B');</code> prints…`,[`A`,`B`,`5`,`Error`],0,`5 &gt; 3 is true, so the first value is used.`],
+[`In nested if/else, each else matches…`,[`The last unmatched if`,`The first if`,`Any if`,`The main function`],0,`This is the compiler's parsing rule.`],
+[`<code>int x=7; if (x&gt;5) if (x&gt;10) cout&lt;&lt;'A'; else cout&lt;&lt;'B';</code> prints…`,[`B`,`A`,`AB`,`Nothing`],0,`The else pairs with if (x&gt;10), which is false, so B.`],
+[`Which structure tests a sequence of parallel alternatives?`,[`else if`,`goto`,`break`,`typedef`],0,`Each else holds another if.`],
+[`The three parts of a for loop, in order, are…`,[`initialization; condition; update`,`condition; update; initialization`,`update; condition; initialization`,`body; condition; update`],0,`for (init; condition; update)`],
+[`The initialization part of a for loop runs…`,[`Once, at the start`,`Every iteration`,`At the end`,`Never`],0,`Only before the first test of the condition.`],
+[`<code>for(int i=1;i&lt;=3;i++) cout&lt;&lt;i;</code> prints…`,[`123`,`1 2`,`012`,`234`],0,`i takes 1, 2, 3.`],
+[`<code>for(int i=0;i&lt;5;i+=2) cout&lt;&lt;i&lt;&lt;' ';</code> prints…`,[`0 2 4`,`0 1 2 3 4`,`2 4`,`0 2 4 6`],0,`i = 0, 2, 4; then 6 fails the condition.`],
+[`<code>for(;;)</code> is…`,[`An infinite loop`,`An error`,`A loop that runs once`,`A loop that never runs`],0,`An empty condition is treated as always true.`],
+[`<code>for(i=1;i&lt;=2;i++) for(j=1;j&lt;=3;j++) cout&lt;&lt;'*';</code> prints how many stars?`,[`6`,`5`,`3`,`2`],0,`2 × 3 = 6.`],
+[`A while loop checks its condition…`,[`Before each run of the body`,`After each run of the body`,`Only once`,`Never`],0,`So the body may run zero times.`],
+[`<code>int i=1; while(i&lt;=3){cout&lt;&lt;i; i++;}</code> prints…`,[`123`,`12`,`1234`,`Infinite loop`],0,`i goes 1, 2, 3, then 4 stops the loop.`],
+[`<code>i=1; while(i&lt;=n) sum+=i;</code> has what problem?`,[`i is never updated: infinite loop`,`sum is wrong type`,`Missing return`,`Nothing`],0,`Add <code>i++;</code> inside the loop.`],
+[`The do ... while loop always runs its body…`,[`At least once`,`Zero times`,`Exactly twice`,`Only if the condition is true`],0,`The condition is checked after the body.`],
+[`<code>int n=10; do{cout&lt;&lt;n; n++;}while(n&lt;5);</code> prints…`,[`10`,`Nothing`,`1011121314`,`Infinite loop`],0,`Body runs once, then 11 &lt; 5 is false.`],
+[`<code>int x=0; while(x&lt;3) x++; cout&lt;&lt;x;</code> prints…`,[`3`,`2`,`0`,`4`],0,`x stops at 3 when the condition fails.`],
+[`<code>continue</code> does what?`,[`Skips the rest of the current iteration`,`Ends the whole loop`,`Ends the program`,`Restarts main`],0,`The loop goes on with the next iteration.`],
+[`<code>for(n=5;n&gt;0;n--){if(n==3)continue; cout&lt;&lt;n;}</code> prints…`,[`5421`,`54321`,`54`,`5432`],0,`3 is skipped.`],
+[`<code>break</code> does what?`,[`Jumps out of the loop or switch`,`Skips one iteration`,`Declares a function`,`Starts a loop`],0,`It terminates the enclosing loop or switch.`],
+[`<code>for(n=10;n&gt;0;n--){cout&lt;&lt;n&lt;&lt;','; if(n==8) break;}</code> prints…`,[`10,9,8,`,`10,9,`,`10,9,8,7,`,`8,`],0,`The loop ends right after printing 8.`],
+[`Using <code>break</code> outside a loop or switch is…`,[`An error`,`Allowed`,`A warning only`,`Ignored`],0,`The same is true of continue outside a loop.`],
+[`In nested loops, <code>continue</code> applies to…`,[`The loop immediately enclosing it`,`The outermost loop`,`All loops`,`The function`],0,`Same for break.`],
+[`The correct goto form is…`,[`goto out;  with label  out:`,`goto out:  with label  out;`,`jump out;`,`goto(out);`],0,`The label ends with a colon; the goto statement ends with a semicolon.`],
+[`The four parts of switch are…`,[`switch, case, default, break`,`if, else, for, while`,`int, float, char, bool`,`try, catch, throw, end`],0,`default and break are optional.`],
+[`<code>int d=2; switch(d){case 1:cout&lt;&lt;'A'; case 2:cout&lt;&lt;'B'; case 3:cout&lt;&lt;'C';break; default:cout&lt;&lt;'D';}</code> prints…`,[`BC`,`B`,`ABC`,`BCD`],0,`Starts at case 2 and falls through to case 3, where break stops it.`],
+[`If a case has no <code>break</code>, then…`,[`Execution falls through to the next case`,`Compile error`,`The switch stops`,`default runs`],0,`Fall-through is the usual cause of wrong switch output.`],
+[`<code>int a=1,b=1,c; if (c=(a-b)) cout&lt;&lt;"yes";</code> prints…`,[`Nothing`,`yes`,`0`,`Error`],0,`c becomes 0, which is false.`],
+[`Modules in C++ are called…`,[`Functions`,`Loops`,`Headers`,`Operators`],0,`Modular programming uses functions.`],
+[`Every C++ program has at least which function?`,[`main()`,`square()`,`swap()`,`start()`],0,`main() is called automatically.`],
+[`A function prototype is its…`,[`Declaration`,`Body`,`Return value`,`Loop`],0,`Name, return type and parameters.`],
+[`The function definition tells the compiler…`,[`How the function works`,`Only its name`,`Nothing`,`Which header to use`],0,`The body holds the instructions.`],
+[`Actual arguments appear in…`,[`The function call`,`The function definition`,`The prototype only`,`Comments`],0,`Formal arguments appear in the definition.`],
+[`<code>int square(int n){return n*n;}</code> What is <code>square(4)</code>?`,[`16`,`8`,`4`,`2`],0,`4 × 4 = 16.`],
+[`In pass by value, the function changes…`,[`Only its own copy`,`The original variable`,`Both`,`Neither, it is an error`],0,`The caller's variable stays the same.`],
+[`<code>void swap(int x,int y)</code> called with x=5, y=10. After the call, main shows…`,[`5 10`,`10 5`,`5 5`,`10 10`],0,`By value swaps copies only.`],
+[`To let a function change the caller's variable, use…`,[`Pass by reference (&amp;)`,`Pass by value`,`A comment`,`A constant`],0,`<code>void swap(int &amp;x, int &amp;y)</code>`],
+[`A function that returns no value has return type…`,[`void`,`int`,`null`,`empty`],0,`void means nothing is returned.`]
+],3:[
+[`A data type tells the compiler…`,[`How much memory to reserve and what values are allowed`,`The name of the program`,`The colour of the output`,`The speed of the CPU`],0,`Each type needs a different amount of memory.`],
+[`Compound data types are built from…`,[`Fundamental data types`,`Comments`,`Header files only`,`Keywords only`],0,`They can also be built from other compound types.`],
+[`An array is a collection of…`,[`Same-type elements in consecutive memory under one name`,`Different-type items`,`Only characters`,`Only pointers`],0,`Arrays are homogeneous.`],
+[`The first index of an array is…`,[`0`,`1`,`-1`,`Any number you choose`],0,`Indexes start at 0.`],
+[`<code>int num[5];</code> has valid indexes…`,[`0 to 4`,`1 to 5`,`0 to 5`,`1 to 4`],0,`Size n gives indexes 0 to n-1.`],
+[`Which declaration is invalid?`,[`int v[0];`,`int v[3];`,`float v[10];`,`char v[5];`],0,`Array size must be a positive whole number.`],
+[`Which declaration is invalid?`,[`float v[0.5];`,`float v[2];`,`int v[7];`,`char v[1];`],0,`The size cannot be a fraction.`],
+[`<code>int x[] = {1,2,3,4};</code> creates an array of size…`,[`4`,`3`,`5`,`0`],0,`The compiler counts the initial values.`],
+[`<code>int a[5]={0,1,2,3,4}; cout&lt;&lt;a[3];</code> prints…`,[`3`,`4`,`2`,`1`],0,`a[3] is the fourth element.`],
+[`<code>int a[5]={1,2}; cout&lt;&lt;a[4];</code> prints…`,[`0`,`2`,`1`,`Garbage`],0,`Missing initial values become 0.`],
+[`<code>int a[3]={5,6,7}; int s=0; for(int i=0;i&lt;3;i++) s+=a[i]; cout&lt;&lt;s;</code> prints…`,[`18`,`7`,`12`,`6`],0,`5 + 6 + 7 = 18.`],
+[`The correct way to copy array y into x is…`,[`A loop: x[i] = y[i]`,`x = y;`,`copy x y;`,`x == y;`],0,`Arrays are copied one element at a time.`],
+[`<code>int a[2][3];</code> has how many elements?`,[`6`,`5`,`2`,`3`],0,`2 rows × 3 columns.`],
+[`<code>int x[2][2]={1,2,3,4};</code> What is <code>x[1][0]</code>?`,[`3`,`2`,`1`,`4`],0,`Filled row by row: row 1 is 3, 4.`],
+[`Which is NOT allowed?`,[`int x[][] = {{1,2},{3,4}};`,`int x[] = {1,2};`,`int x[][2] = {{1,2},{3,4}};`,`int x[2][2] = {{1,2},{3,4}};`],0,`Only the first size may be omitted.`],
+[`<code>int v[3][4]={{1,2,3},{5,6,7},{9,10,11}};</code> What is <code>v[2][3]</code>?`,[`0`,`11`,`12`,`9`],0,`The missing fourth value in each row is 0.`],
+[`A two-dimensional array has how many subscripts?`,[`2`,`1`,`3`,`4`],0,`One for the row, one for the column.`],
+[`<code>for(i=0;i&lt;2;i++) for(j=0;j&lt;3;j++) cout&lt;&lt;'*';</code> prints how many stars?`,[`6`,`5`,`3`,`2`],0,`Rows × columns = 2 × 3.`],
+[`A C++ string ends with…`,[`The null character '\0'`,`A space`,`A semicolon`,`An asterisk`],0,`The null character marks the end.`],
+[`<code>char s[] = "example";</code> needs an array of at least…`,[`8 elements`,`7 elements`,`6 elements`,`1 element`],0,`7 letters + 1 for \0.`],
+[`<code>strlen("example")</code> returns…`,[`7`,`8`,`6`,`0`],0,`It does not count the null character.`],
+[`<code>strcpy(to, from)</code>…`,[`Copies from into to`,`Copies to into from`,`Compares them`,`Joins them`],0,`The destination comes first.`],
+[`<code>strcat(s1, s2)</code>…`,[`Appends s2 to the end of s1`,`Appends s1 to s2`,`Compares them`,`Deletes s2`],0,`s1 must be large enough for both.`],
+[`<code>strcmp(s1, s2)</code> returns what when the strings are equal?`,[`0`,`1`,`-1`,`True`],0,`Positive if s1 &gt; s2, negative if s1 &lt; s2.`],
+[`<code>strcmp("apple","banana")</code> returns…`,[`A negative number`,`0`,`A positive number`,`Error`],0,`"apple" comes before "banana" alphabetically.`],
+[`<code>char x[20]; cin &gt;&gt; x;</code> and you type <code>Ab Cd</code>. What is stored?`,[`Ab`,`Ab Cd`,`Cd`,`Nothing`],0,`cin &gt;&gt; stops at the first space.`],
+[`<code>char str_array[30][80];</code> stores…`,[`Up to 30 strings of up to 80 characters each`,`80 strings of 30 characters`,`One string of 2400 words`,`30 numbers`],0,`Left index = number of strings; right index = maximum length.`],
+[`<code>str_array[2][3]</code> is…`,[`The 4th character of the 3rd string`,`The 3rd character of the 4th string`,`The 2nd string`,`An error`],0,`Both indexes start at 0.`],
+[`A pointer stores…`,[`A memory address`,`A decimal number only`,`A comment`,`A loop`],0,`It points to a location in memory.`],
+[`Which operator allocates dynamic memory?`,[`new`,`delete`,`const`,`struct`],0,`new returns the address of the new memory.`],
+[`Dynamic variables get their memory from…`,[`The heap (free store)`,`The stack`,`The CPU`,`The keyboard`],0,`The heap is the unused memory of the program.`],
+[`Variables declared inside a function use…`,[`The stack`,`The heap`,`The hard disk`,`The screen`],0,`Local variables live on the stack.`],
+[`<code>int *p = new int[4];</code> creates…`,[`A dynamic array of 4 ints`,`Four pointers`,`A string`,`A struct`],0,`Memory for 4 integers is taken at run time.`],
+[`To free memory made with <code>new int[4]</code> use…`,[`delete[] p;`,`delete p;`,`free p;`,`remove p;`],0,`Arrays use delete[].`],
+[`Dynamic variables are created…`,[`At run time`,`At compile time`,`Before main()`,`Never`],0,`They also have no identifier (no name).`],
+[`A dangling pointer is…`,[`A pointer to memory that was already deleted`,`A pointer set to null`,`A pointer to an array`,`A pointer to main`],0,`Its value is undefined after delete.`],
+[`After <code>delete p;</code> the safest next step is…`,[`p = nullptr;`,`Use *p again`,`Do nothing`,`new p;`],0,`A null pointer clearly means "points to nothing".`],
+[`A struct is…`,[`A collection of related items, possibly of different types`,`A collection of same-type items only`,`A loop`,`A function`],0,`It is heterogeneous; an array is homogeneous.`],
+[`Struct members are accessed with…`,[`The dot operator`,`The arrow &lt;&lt;`,`The colon`,`The comma`],0,`Example: <code>s.Id</code>`],
+[`A struct definition must end with…`,[`A semicolon after the closing brace`,`Nothing`,`A colon`,`A comma`],0,`<code>struct Date { ... };</code>`],
+[`In database applications, structs are called…`,[`Records`,`Loops`,`Pointers`,`Headers`],0,`Members are called fields.`],
+[`<code>struct Date{int day;int month;int year;}; Date d={5,9,2018}; cout&lt;&lt;d.month;</code> prints…`,[`9`,`5`,`2018`,`Error`],0,`Values are assigned to members in order: day, month, year.`],
+[`<code>aastu[0] = aastu[98];</code> does what?`,[`Copies every member of record 98 into record 0`,`Copies only the Id`,`Deletes record 98`,`Is an error`],0,`Structures can be assigned as a whole.`],
+[`A struct inside another struct is called…`,[`A nested structure`,`A pointer`,`A loop`,`A union of arrays`],0,`Access chains the dots: <code>s.courseGrade.grade</code>.`]
+]};
+const UT={1:'Basics of C++',2:'Control Structures',3:'Compound Data Types'};
+const ALL=[];for(const u in BANK)BANK[u].forEach((q,i)=>ALL.push({u:+u,q:q[0],o:q[1],a:q[2],e:q[3],id:u+'-'+i}));
+const secs=$$('section.t[data-u]');
+$('#qn').textContent=ALL.length;
+$$('pre').forEach(p=>{const c=p.querySelector('code')||p,raw=c.textContent;c.innerHTML=c.innerHTML.replace(/(\/\/[^\n]*)|("[^"\n]*")|\b(int|float|const|return|using|namespace|typedef|for|if|else|include|define|struct|new|delete|char|void|while|do|switch|case|break|continue|goto|default)\b/g,(m,a,t,k)=>a?'<span class="c">'+a+'</span>':t?'<span class="s">'+t+'</span>':'<span class="k">'+k+'</span>');const b=document.createElement('button');b.className='cp';b.textContent='Copy';b.onclick=()=>{try{navigator.clipboard.writeText(raw).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy',1500)})}catch(e){}};p.appendChild(b)});
+secs.forEach(s=>{const b=document.createElement('button');b.className='done';const u=()=>{b.textContent=P.read[s.id]?'✓ Topic done':'Mark topic as done';b.classList.toggle('is',!!P.read[s.id])};b.onclick=()=>{P.read[s.id]=!P.read[s.id];save();u()};u();s.appendChild(b)});
+[1,2,3].forEach(n=>secs.filter(s=>s.dataset.u==n).forEach(s=>{const a=document.createElement('a');a.href='#unit'+n;a.textContent=s.querySelector('h2').textContent.replace(/^\d+\.\s*/,'');a.onclick=e=>{e.preventDefault();go('unit'+n,s.id)};$('#sub'+n).appendChild(a)}));
+(()=>{let h='';[1,2,3].forEach(n=>{h+=`<h2>Unit ${n}: ${UT[n]}</h2>`;secs.filter(s=>s.dataset.u==n).forEach(s=>s.querySelectorAll('.keep').forEach(k=>{h+=`<h3>${s.querySelector('h2').textContent}</h3>`+k.outerHTML}))});$('#rv').innerHTML=h})();
+function prog(n){const t=secs.filter(s=>s.dataset.u==n),r=t.filter(s=>P.read[s.id]).length,q=ALL.filter(x=>x.u==n),o=q.filter(x=>P.ok[x.id]).length;return{t:t.length,r,q:q.length,o,pct:Math.round(100*(r+o)/(t.length+q.length))}}
+function home(){$('#cards').innerHTML=[1,2,3].map(n=>{const p=prog(n);return `<a class="card" href="#unit${n}"><h3>Unit ${n}: ${UT[n]}</h3><div class="pb"><i style="width:${p.pct}%"></i></div><small>${p.pct}% complete. ${p.r} of ${p.t} topics done, ${p.o} of ${p.q} questions answered right.</small></a>`}).join('');const b=Object.entries(P.best);$('#best').textContent=b.length?'Best exam scores: '+b.map(([k,v])=>(k==='s0'?'all units':'unit '+k.slice(1))+' '+v+'%').join(', ')+'.':'No exam scores yet. Try a test in Practice and exam mode.'}
+const side=$('#side'),scrim=$('#scrim'),closeSide=()=>{side.classList.remove('open');scrim.classList.remove('on')};
+$('#mb').onclick=()=>{side.classList.toggle('open');scrim.classList.toggle('on')};scrim.onclick=closeSide;
+function go(v,sec){if(!$('#v-'+v))v='home';$$('.view').forEach(e=>e.hidden=e.id!=='v-'+v);$$('.side>a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));[1,2,3].forEach(n=>$('#sub'+n).hidden=v!=='unit'+n);if(location.hash.slice(1)!==v){own=true;location.hash=v}closeSide();if(v==='home')home();if(v==='practice'&&!run)setup();if(sec){const el=$('#'+sec);if(el){el.scrollIntoView();el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}else scrollTo(0,0)}
+addEventListener('hashchange',()=>{if(own){own=false;return}go(location.hash.slice(1))});
+const root=document.documentElement,isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches,th=S.get('cppTheme',null);if(th)root.dataset.theme=th;
+$('#tb').onclick=()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;S.set('cppTheme',t)};
+const sd=$('#sd'),sq=$('#sq'),sr=$('#sr');$('#sb').onclick=()=>{sd.showModal();sq.value='';sr.innerHTML='';sq.focus()};sd.onclick=e=>{if(e.target===sd)sd.close()};
+sq.oninput=()=>{const q=sq.value.trim().toLowerCase();sr.innerHTML='';if(q.length<2)return;let n=0;secs.forEach(s=>{const t=s.textContent,i=t.toLowerCase().indexOf(q);if(i<0||n>=8)return;n++;const a=document.createElement('a');a.href='#';a.innerHTML=`<b>Unit ${s.dataset.u}: ${s.querySelector('h2').textContent}</b><br><small>…${t.slice(Math.max(0,i-40),i+70).replace(/</g,'&lt;')}…</small>`;a.onclick=e=>{e.preventDefault();sd.close();go('unit'+s.dataset.u,s.id)};sr.appendChild(a)});if(!n)sr.textContent='No match. Try another word.'};
+function setup(){run=null;clearInterval(window.tm);$('#pq').innerHTML=`<div class="setup"><label>Questions from<select id="sc"><option value="0">All units (${ALL.length})</option>${[1,2,3].map(n=>`<option value="${n}">Unit ${n} (${BANK[n].length})</option>`).join('')}</select></label><label>How many<select id="cn"><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="999">All</option></select></label><label>Mode<select id="md"><option value="p">Practice: instant feedback</option><option value="e">Exam: timed, results at the end</option></select></label><button class="reset" id="st">Start</button></div>`;$('#st').onclick=()=>{const u=+$('#sc').value;begin(ALL.filter(x=>!u||x.u==u),+$('#cn').value,$('#md').value,u)}}
+function begin(pool,n,md,sc){pool=[...pool].sort(()=>Math.random()-.5).slice(0,n).map(x=>({...x,ord:x.o.map((_,j)=>j).sort(()=>Math.random()-.5)}));run={pool,md,sc,ans:{},draws:[],done:false,left:pool.length*60};paint()}
+function paint(){$('#pq').innerHTML=`<div class="bar"><span id="sc2"></span><span id="tm"></span><button class="reset" id="fin">Finish</button></div><div id="res"></div><div id="ql"></div><p><button class="reset" id="again">New test</button></p>`;run.pool.forEach((x,i)=>$('#ql').appendChild(card(x,i)));upd();$('#fin').onclick=finish;$('#again').onclick=setup;clearInterval(window.tm);if(run.md==='e'){tick();window.tm=setInterval(tick,1000)}}
+function tick(){if(run.done)return;const m=Math.floor(run.left/60),s=run.left%60;$('#tm').textContent='Time '+m+':'+String(s).padStart(2,'0');if(run.left--<=0)finish()}
+function upd(){const a=Object.keys(run.ans).length,c=run.pool.filter(x=>run.ans[x.id]===x.a).length;$('#sc2').textContent=run.md==='p'?`Correct ${c} of ${a} answered (${run.pool.length} questions)`:`Answered ${a} of ${run.pool.length}`}
+function card(x,i){const d=document.createElement('div');d.className='q';const draw=()=>{const a=run.ans[x.id],lock=run.done||(run.md==='p'&&a!==undefined);d.innerHTML=`<p><small class="tag">Unit ${x.u}</small>${i+1}. ${x.q}</p>`;x.ord.forEach(j=>{const b=document.createElement('button');b.className='opt'+(lock&&j===x.a?' ok':lock&&j===a?' no':!lock&&j===a?' sel':'');b.innerHTML=x.o[j];b.disabled=lock;b.onclick=()=>{run.ans[x.id]=j;if(run.md==='p'&&j===x.a){P.ok[x.id]=1;save()}upd();draw()};d.appendChild(b)});if(lock){const w=document.createElement('div');w.className='why';w.innerHTML=(a===x.a?'Correct. ':a===undefined?'Not answered. ':'Not quite. ')+x.e;d.appendChild(w)}};run.draws.push(draw);draw();return d}
+function finish(){if(run.done)return;run.done=true;clearInterval(window.tm);const n=run.pool.length,w=run.pool.filter(x=>run.ans[x.id]!==x.a),c=n-w.length;run.pool.forEach(x=>{if(run.ans[x.id]===x.a)P.ok[x.id]=1});const pct=Math.round(100*c/n),k='s'+run.sc;P.best[k]=Math.max(P.best[k]||0,pct);save();run.draws.forEach(f=>f());const us=[...new Set(w.map(x=>x.u))],md=run.md,sc=run.sc;$('#res').innerHTML=`<div class="keep"><h3>You scored ${c} of ${n} (${pct}%)</h3><p>${pct>=90?'Excellent. You are exam ready.':pct>=70?'Good work. Review the wrong answers below.':pct>=50?'Getting there. Re-read the topics you missed, then retry.':'Go back to the lessons, then try again. Every attempt helps.'}${us.length?' Revisit: '+us.map(u=>'Unit '+u).join(', ')+'.':''}</p>${w.length?'<button class="reset" id="rw">Retry the wrong ones</button>':''}</div>`;if(w.length)$('#rw').onclick=()=>begin(w.map(({ord,...r})=>r),999,md,sc);scrollTo(0,$('#pq').offsetTop)}
+const rp=$('#rp'),up=$('#up');addEventListener('scroll',()=>{const h=root;rp.style.width=(100*h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight))+'%';up.classList.toggle('show',h.scrollTop>600)},{passive:true});up.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+go(location.hash.slice(1)||'home');
+</script>
+</body>
+</html>
